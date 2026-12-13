@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f8f20ff76ac29170513dbe8a68cd849644052ec37097dda5ebf9bc7ef9f860a5",
-      "source": {
-        "revision": "4a774075d5bdedcaa093c74670995f3d41acc6b2",
-        "path": "README.md",
-        "sha256": "990a021d2e209b5d8424974ae5605ab64e736f7a01f76902ceac9ec1fd0d4d05",
-        "authors": [
-          "Sophie Huczynska",
-          "Lukas Klawuhn",
-          "Maura B. Paterson"
-        ],
-        "locator": "Section Five, Open Problem Four, page thirty-four",
-        "prior_credit": "Huczynska, Klawuhn and Paterson pose the question in the cited preprint. They credit Carlet, Charpin and Zinoviev with introducing CCZ equivalence."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a finite field $\\mathbb F_q$ and a pair of polynomials $f,g\\in\\mathbb F_q[X]$ that are projectively equivalent but are not CCZ-equivalent?",
@@ -37,7 +23,45 @@
           "title": "射影等价但不 CCZ 等价的有限域多项式",
           "value": "若存在这样一对多项式，射影等价就并非有限域多项式上 CCZ 等价的细化。若能排除所有这样的多项式对，就能确立这一细化关系。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Prime fields, characteristic two and constant polynomials are in scope. Projective representatives always have nonzero scale. The full projective map may move the designated point at infinity.",
+        "correspondence": {
+          "conclusion": "The pair must have a collineation sending its first augmented point set onto the second, and admit no invertible prime-field affine map sending the first affine graph onto the second.",
+          "correspondence": "Equality of the image cones expresses equality of their projective point sets. On the affine graphs, an additive equivalence followed by translation expresses an invertible map over the prime field.",
+          "definitions": "Pages two and four define the augmented polynomial point set and projective equivalence. Page thirteen defines CCZ equivalence using prime-field affine maps.",
+          "hypotheses": "The candidate pair consists of two polynomials over one finite field of arbitrary prime-power order. The original question imposes no degree or parity condition.",
+          "reviewer": "site-review-t5r07VILZbMilkL_5J6od1-fbEBEpW8gZ2TDLho9a9U",
+          "scope": "The target represents the general existence question on page thirty-four. Page thirteen discusses the particular family from Theorem Two dot Nine as a route to the same refinement question.",
+          "source_statement": "Section Five, Open Problem Four asks whether there exist projectively equivalent polynomials that are not CCZ equivalent."
+        },
+        "dependencies": "The fixed source definitions and the Fundamental Theorem of Field Planes supply the geometric correspondence. The affine correspondence uses the fact that additive maps preserve prime-field scalars.",
+        "domains": "The choice ranges over finite fields and all polynomial pairs over the chosen field. Projective coordinates are triples over that field. The affine product is a vector space over its prime field.",
+        "evidence": {
+          "audit_sha256": "55395bcdd3493c4db17b4bf6edd0e5f2f73ee389c62ebfdcca55d10f18f6dbcd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a7483729c920e55eb0e33ff68848dd6b474473a24d1a6ec61c0b47b95b8527d8"
+        },
+        "nonvacuity": "The field and polynomial domains are inhabited. Equal affine graphs admit the identity as a CCZ map, so a pair of polynomials with identical values cannot satisfy the negated conjunct.",
+        "preparer": "site-publication-4a774075d5bdedcaa093c74670995f3d41acc6b2",
+        "reviewer": "site-review-t5r07VILZbMilkL_5J6od1-fbEBEpW8gZ2TDLho9a9U",
+        "source_sha256": "990a021d2e209b5d8424974ae5605ab64e736f7a01f76902ceac9ec1fd0d4d05",
+        "target_digest": "f8f20ff76ac29170513dbe8a68cd849644052ec37097dda5ebf9bc7ef9f860a5"
+      },
+      "source": {
+        "authors": [
+          "Sophie Huczynska",
+          "Lukas Klawuhn",
+          "Maura B. Paterson"
+        ],
+        "locator": "Section Five, Open Problem Four, page thirty-four",
+        "path": "README.md",
+        "prior_credit": "Huczynska, Klawuhn and Paterson pose the question in the cited preprint. They credit Carlet, Charpin and Zinoviev with introducing CCZ equivalence.",
+        "revision": "4a774075d5bdedcaa093c74670995f3d41acc6b2",
+        "sha256": "990a021d2e209b5d8424974ae5605ab64e736f7a01f76902ceac9ec1fd0d4d05"
+      },
+      "state": "ready",
+      "target_digest": "f8f20ff76ac29170513dbe8a68cd849644052ec37097dda5ebf9bc7ef9f860a5"
     }
   }
 }
