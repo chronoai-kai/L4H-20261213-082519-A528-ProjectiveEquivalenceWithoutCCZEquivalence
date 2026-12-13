@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The field axioms exclude order one. Prime fields, their extensions, and characteristic two are within the domain.",
+      "clause": "common-finite-field",
+      "conclusion": "Polynomial K gives both witnesses coefficients in the chosen field, as in the polynomial setting on page one.",
+      "definitions": "A finite field has prime characteristic and order a positive power of that prime. Every prime power occurs as a finite field order.",
+      "dependencies": "The domain correspondence uses the basic order and characteristic facts for finite fields. The target uses Mathlib field and polynomial types.",
+      "hypotheses": "The field instance supplies the field axioms and Finite requires the carrier to have finitely many elements.",
+      "nonvacuity": "Finite fields and polynomials over them exist. Membership in the domain alone supplies no pair with the required properties.",
+      "quantifiers": "The field type and its field structure are chosen existentially before the two polynomials, which both use that one field.",
+      "scope_and_credit": "The common finite field follows the setting of Huczynska, Klawuhn and Paterson on page one and the existential question on page thirty-four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The added point has last coordinate zero, while each scaled finite point has a nonzero last coordinate. This holds for every finite field.",
+      "clause": "projective-point-set",
+      "conclusion": "The cone represents the full projective point set on page two, including the designated point at infinity.",
+      "definitions": "All nonzero multiples of each listed homogeneous vector represent its projective point. The cone collects precisely those representatives.",
+      "dependencies": "The correspondence uses the representation of a projective point by nonzero proportional coordinate triples.",
+      "hypotheses": "The finite points have last coordinate one and the added point has second coordinate one. Nonzero scaling keeps all representatives nonzero.",
+      "nonvacuity": "Each cone contains the added point with scale one and a representative of the finite point at input zero.",
+      "quantifiers": "The same construction applies to each polynomial. Its finite part ranges over every field element and its representatives use every nonzero scale.",
+      "scope_and_credit": "The point set is the construction on page two of the original paper, applied to each member of the pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The image condition acts on the whole set. A collineation may send the distinguished point at infinity to a different point of the destination set.",
+      "clause": "projective-equivalence",
+      "conclusion": "Equality of the image cone with the destination cone says that the induced projective collineation maps the first point set onto the second.",
+      "definitions": "Applying the automorphism to the coordinates and then applying the linear map realizes a semilinear lift of a projective collineation.",
+      "dependencies": "Page four gives the Fundamental Theorem of Field Planes. The semilinear lift sends the nonzero multiples of each vector onto the nonzero multiples of its image.",
+      "hypotheses": "The ring equivalence is an automorphism of the chosen field and the linear equivalence acts invertibly on its three-dimensional space.",
+      "nonvacuity": "The identity automorphism and linear map give a witness for any point set paired with itself. The other conjunct determines exclusion of such pairs.",
+      "quantifiers": "A single field automorphism and a single invertible linear map witness the positive relation for the entire pair of point sets.",
+      "scope_and_credit": "This is the full collineation group used by Huczynska, Klawuhn and Paterson to define projective equivalence on page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every pair has a first coordinate in the field, including zero. The graph has one pair per input and lives entirely in the affine product.",
+      "clause": "affine-graph",
+      "conclusion": "The range is exactly the affine graph used in Definition Two dot Fourteen after viewing the field as a vector space over its prime field.",
+      "definitions": "The affine point of a polynomial at an input is the ordered pair of that input and its evaluated output.",
+      "dependencies": "The definition uses polynomial evaluation and the range of the ordered-pair map. It needs no choice of prime-field basis.",
+      "hypotheses": "The finite field already chosen supplies both coordinates. The graph construction works for every polynomial in that field.",
+      "nonvacuity": "Evaluating at zero yields a graph point even for the zero polynomial. Affine graph membership alone supplies no separation of equivalences.",
+      "quantifiers": "For each of the two polynomials, the range runs over all inputs in their common finite field.",
+      "scope_and_credit": "Page one gives the polynomial graph and page thirteen uses the graphs of the associated functions in the CCZ definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The additive automorphism can mix both coordinates and the translation vector can be zero or nonzero. The same characterization holds for prime fields and extensions.",
+      "clause": "ccz-equivalence",
+      "conclusion": "Image equality for the map given by the additive automorphism followed by translation is precisely the CCZ relation inside the negation.",
+      "definitions": "An additive automorphism preserves repeated addition, hence scalar multiplication by the prime field. Adding a fixed vector gives an invertible affine map.",
+      "dependencies": "Prime-field linearity is equivalent to additivity on this product, and an invertible affine map splits into its invertible linear part and its translation.",
+      "hypotheses": "The product of the chosen finite field with itself has prime characteristic and is a vector space over its prime field.",
+      "nonvacuity": "The identity additive map and zero translation witness equivalence for identical graphs, so identical evaluated functions cannot supply the negative conjunct.",
+      "quantifiers": "The negation excludes every choice of additive automorphism and translation vector sending the first affine graph onto the second.",
+      "scope_and_credit": "Definition Two dot Fourteen on page thirteen supplies the relation. The paper credits Carlet, Charpin and Zinoviev with introducing it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes every prime-power order and every polynomial pair. Identical graphs are excluded by the CCZ conjunct itself.",
+      "clause": "existential-question",
+      "conclusion": "The positive direction requires projective equivalence and failure of CCZ equivalence. A proof of the negation establishes the refinement for all finite field polynomials.",
+      "definitions": "The first conjunct uses the projective point sets and the second uses the affine graphs under the full prime-field affine group.",
+      "dependencies": "The two witness conditions use the point set and collineation description on pages two and four and the affine definition on page thirteen.",
+      "hypotheses": "The original question places no further degree, permutation, or characteristic restriction on the two polynomials.",
+      "nonvacuity": "A valid witness must satisfy the geometric image condition and defeat all affine graph maps. The paper asks whether such a witness exists.",
+      "quantifiers": "There must be one common finite field and one pair of polynomials with both conjuncts. The negated CCZ quantifier is internal to that pair.",
+      "scope_and_credit": "Section Five, Open Problem Four, page thirty-four is the original general question of Huczynska, Klawuhn and Paterson.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a7483729c920e55eb0e33ff68848dd6b474473a24d1a6ec61c0b47b95b8527d8",
+  "repository": "lean4human/L4H-20261213-082519-A528-ProjectiveEquivalenceWithoutCCZEquivalence",
+  "reviewer_operation": "site-review-t5r07VILZbMilkL_5J6od1-fbEBEpW8gZ2TDLho9a9U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete question on page thirty-four is an existence question over one finite field and two polynomials. The audit covers the finite field and polynomial domain, the point at infinity and the projective action from pages two and four, the affine graph and all invertible affine maps over the prime field from page thirteen, and the conjunction with the CCZ negation. It preserves the open-question attribution and both possible directions of settlement.",
+  "source_digest": "990a021d2e209b5d8424974ae5605ab64e736f7a01f76902ceac9ec1fd0d4d05",
+  "target_id": "proposition"
+}
