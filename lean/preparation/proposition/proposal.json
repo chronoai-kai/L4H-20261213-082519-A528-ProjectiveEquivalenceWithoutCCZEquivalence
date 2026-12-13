@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The field order $q=p^m$ ranges over all prime powers, with $p$ prime and $m\\geq 1$.",
+      "id": "common-finite-field",
+      "lean_fragment": "∃ (K : Type) (field : Field K),\n  letI : Field K := field\n  Finite K ∧\n    ∃ f g : Polynomial K,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $h\\in\\{f,g\\}$, let $S_h=\\{[x:h(x):1]\\mid x\\in\\mathbb F_q\\}\\cup\\{[0:1:0]\\}$ in $\\operatorname{PG}(2,q)$, where square brackets denote homogeneous coordinates.",
+      "id": "projective-point-set",
+      "lean_fragment": "let projectiveCone : Polynomial K → Set (Fin 3 → K) := fun h =>\n        {v | ∃ c : K, c ≠ 0 ∧\n          (v = c • (![0, 1, 0] : Fin 3 → K) ∨\n            ∃ x : K, v = c • (![x, h.eval x, 1] : Fin 3 → K))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Projective equivalence means that a collineation in $\\operatorname{P\\Gamma L}(3,q)$ sends $S_f$ onto $S_g$. These collineations are induced by invertible linear maps on $\\mathbb F_q^3$ composed with coordinatewise field automorphisms.",
+      "id": "projective-equivalence",
+      "lean_fragment": "(∃ (σ : K ≃+* K) (A : (Fin 3 → K) ≃ₗ[K] (Fin 3 → K)),\n        Set.image (fun v : Fin 3 → K => A (fun i => σ (v i)))\n          (projectiveCone f) = projectiveCone g)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Gamma_h=\\{(x,h(x))\\mid x\\in\\mathbb F_q\\}$.",
+      "id": "affine-graph",
+      "lean_fragment": "let affineGraph : Polynomial K → Set (K × K) := fun h =>\n        Set.range (fun x : K => (x, h.eval x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "CCZ equivalence means that an invertible $\\mathbb F_p$-affine map on $\\mathbb F_q\\times\\mathbb F_q$, viewed as a vector space over $\\mathbb F_p$, sends $\\Gamma_f$ onto $\\Gamma_g$.",
+      "id": "ccz-equivalence",
+      "lean_fragment": "(¬ ∃ (L : (K × K) ≃+ (K × K)) (b : K × K),\n        Set.image (fun v : K × K => L v + b) (affineGraph f) = affineGraph g)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a finite field $\\mathbb F_q$ and a pair of polynomials $f,g\\in\\mathbb F_q[X]$ that are projectively equivalent but are not CCZ-equivalent?",
+      "id": "existential-question",
+      "lean_fragment": "(∃ (σ : K ≃+* K) (A : (Fin 3 → K) ≃ₗ[K] (Fin 3 → K)),\n        Set.image (fun v : Fin 3 → K => A (fun i => σ (v i)))\n          (projectiveCone f) = projectiveCone g) ∧\n      (¬ ∃ (L : (K × K) ≃+ (K × K)) (b : K × K),\n        Set.image (fun v : K × K => L v + b) (affineGraph f) = affineGraph g)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4a774075d5bdedcaa093c74670995f3d41acc6b2",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement compares projective collineations of the augmented polynomial point sets with invertible affine maps of the polynomial graphs over the prime field.",
+      "credit": "Sophie Huczynska, Lukas Klawuhn and Maura B. Paterson pose Open Problem Four in the second version of their paper. They credit Carlet, Charpin and Zinoviev with introducing CCZ equivalence.",
+      "motivation": "The question asks whether projective geometry distinguishes finite field polynomials at least as finely as CCZ equivalence does. A separating pair would settle the question in one direction. Excluding all such pairs would establish the refinement.",
+      "statement": "Does there exist a finite field $\\mathbb F_q$ and a pair of polynomials $f,g\\in\\mathbb F_q[X]$ that are projectively equivalent but are not CCZ-equivalent?",
+      "title": "Projectively equivalent polynomials that are not CCZ-equivalent"
+    },
+    "zh": {
+      "contribution": "形式化命题比较两种图象变换。射影等价使用加入指定无穷远点后所得点集的共线变换，CCZ 等价使用素域向量空间中仿射图象的可逆仿射变换。",
+      "credit": "Sophie Huczynska、Lukas Klawuhn 和 Maura B. Paterson 在论文第二版提出开放问题四。论文将引入 CCZ 等价的贡献归于 Carlet、Charpin 和 Zinoviev。",
+      "motivation": "本题询问有限域多项式的射影等价是否细化 CCZ 等价。找到一对射影等价而非 CCZ 等价的多项式即可否定这一细化关系，排除全部这样的多项式对即可确立该关系。",
+      "statement": "是否存在一个有限域 $\\mathbb F_q$ 及两个多项式 $f,g\\in\\mathbb F_q[X]$，使它们射影等价但不 CCZ 等价？",
+      "title": "射影等价但不 CCZ 等价的有限域多项式"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-082519-A528-ProjectiveEquivalenceWithoutCCZEquivalence",
+  "review_scope": {
+    "boundary_cases": "Prime fields, characteristic two and constant polynomials are in scope. Projective representatives always have nonzero scale. The full projective map may move the designated point at infinity.",
+    "correspondence": {
+      "conclusion": "The pair must have a collineation sending its first augmented point set onto the second, and admit no invertible prime-field affine map sending the first affine graph onto the second.",
+      "correspondence": "Equality of the image cones expresses equality of their projective point sets. On the affine graphs, an additive equivalence followed by translation expresses an invertible map over the prime field.",
+      "definitions": "Pages two and four define the augmented polynomial point set and projective equivalence. Page thirteen defines CCZ equivalence using prime-field affine maps.",
+      "hypotheses": "The candidate pair consists of two polynomials over one finite field of arbitrary prime-power order. The original question imposes no degree or parity condition.",
+      "reviewer": "site-review-t5r07VILZbMilkL_5J6od1-fbEBEpW8gZ2TDLho9a9U",
+      "scope": "The target represents the general existence question on page thirty-four. Page thirteen discusses the particular family from Theorem Two dot Nine as a route to the same refinement question.",
+      "source_statement": "Section Five, Open Problem Four asks whether there exist projectively equivalent polynomials that are not CCZ equivalent."
+    },
+    "dependencies": "The fixed source definitions and the Fundamental Theorem of Field Planes supply the geometric correspondence. The affine correspondence uses the fact that additive maps preserve prime-field scalars.",
+    "domains": "The choice ranges over finite fields and all polynomial pairs over the chosen field. Projective coordinates are triples over that field. The affine product is a vector space over its prime field.",
+    "nonvacuity": "The field and polynomial domains are inhabited. Equal affine graphs admit the identity as a CCZ map, so a pair of polynomials with identical values cannot satisfy the negated conjunct.",
+    "preparer": "site-publication-4a774075d5bdedcaa093c74670995f3d41acc6b2",
+    "reviewer": "site-review-t5r07VILZbMilkL_5J6od1-fbEBEpW8gZ2TDLho9a9U",
+    "source_sha256": "990a021d2e209b5d8424974ae5605ab64e736f7a01f76902ceac9ec1fd0d4d05",
+    "target_digest": "f8f20ff76ac29170513dbe8a68cd849644052ec37097dda5ebf9bc7ef9f860a5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sophie Huczynska",
+      "Lukas Klawuhn",
+      "Maura B. Paterson"
+    ],
+    "locator": "Section Five, Open Problem Four, page thirty-four",
+    "path": "README.md",
+    "prior_credit": "Huczynska, Klawuhn and Paterson pose the question in the cited preprint. They credit Carlet, Charpin and Zinoviev with introducing CCZ equivalence.",
+    "revision": "4a774075d5bdedcaa093c74670995f3d41acc6b2",
+    "sha256": "990a021d2e209b5d8424974ae5605ab64e736f7a01f76902ceac9ec1fd0d4d05"
+  },
+  "source_digest": "990a021d2e209b5d8424974ae5605ab64e736f7a01f76902ceac9ec1fd0d4d05",
+  "sources": {
+    "README.md": {
+      "sha256": "990a021d2e209b5d8424974ae5605ab64e736f7a01f76902ceac9ec1fd0d4d05"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ (K : Type) (field : Field K),\n  letI : Field K := field\n  Finite K ∧\n    ∃ f g : Polynomial K,\n      let projectiveCone : Polynomial K → Set (Fin 3 → K) := fun h =>\n        {v | ∃ c : K, c ≠ 0 ∧\n          (v = c • (![0, 1, 0] : Fin 3 → K) ∨\n            ∃ x : K, v = c • (![x, h.eval x, 1] : Fin 3 → K))}\n      let affineGraph : Polynomial K → Set (K × K) := fun h =>\n        Set.range (fun x : K => (x, h.eval x))\n      (∃ (σ : K ≃+* K) (A : (Fin 3 → K) ≃ₗ[K] (Fin 3 → K)),\n        Set.image (fun v : Fin 3 → K => A (fun i => σ (v i)))\n          (projectiveCone f) = projectiveCone g) ∧\n      (¬ ∃ (L : (K × K) ≃+ (K × K)) (b : K × K),\n        Set.image (fun v : K × K => L v + b) (affineGraph f) = affineGraph g)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "f8f20ff76ac29170513dbe8a68cd849644052ec37097dda5ebf9bc7ef9f860a5"
+  },
+  "target_id": "proposition"
+}
